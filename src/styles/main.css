@@ -21,8 +21,9 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* PERBAIKAN: Mengurangi padding-top pada container */
 .dashboard-container {
-  padding: 20px 40px;
+  padding: 10px 40px; /* Nilai 10px akan mengurangi jarak dari atas */
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -32,7 +33,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  /* PERBAIKAN: Mengurangi margin-bottom pada header */
+  margin-bottom: 5px; /* Mengurangi jarak antara header dan konten */
   padding: 10px 0;
 }
 .header-left, .header-right {

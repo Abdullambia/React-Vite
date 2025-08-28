@@ -28,6 +28,11 @@ const Header = () => {
     }
   }, [theme]);
 
+  // Fungsi untuk menentukan ikon bendera yang aktif
+  const getSelectedFlagIcon = () => {
+    return selectedLang === 'English' ? '/icon-18.png' : '/icon-16.png';
+  };
+
   return (
     <header className="dashboard-header">
       <div className="header-left">
@@ -44,10 +49,10 @@ const Header = () => {
       <h1 className="header-title">HEALTH REPORT</h1>
       <div className="header-right">
         <div className="lang-dropdown-container">
+          {/* Menggunakan fungsi getSelectedFlagIcon untuk menampilkan bendera yang benar */}
           <div className="lang-selector" onClick={toggleLangMenu}>
-            {/* Hapus atribut width dan height di sini */}
             <img 
-              src={selectedLang === 'English' ? '/icon-18.png' : '/icon-15.png'} 
+              src={getSelectedFlagIcon()}
               alt={`${selectedLang} flag`} 
             />
             <span>{selectedLang}</span>
@@ -66,7 +71,7 @@ const Header = () => {
                 className={`lang-option ${selectedLang === 'Indonesia' ? 'active' : ''}`}
                 onClick={() => selectLanguage('Indonesia')}
               >
-                {/* Revisi di sini untuk menggunakan icon-15.png */}
+                {/* Pastikan ini mengarah ke file icon-16.png */}
                 <img src="/icon-16.png" alt="Indonesia flag" width="40" height="40" />
                 <span>Indonesia</span>
               </div>
